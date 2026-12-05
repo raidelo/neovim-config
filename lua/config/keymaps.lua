@@ -18,10 +18,10 @@ map({ "n", "i", "t" }, "<M-Up>", w .. "k", { desc = "Go to the up window" })
 map({ "n", "i", "t" }, "<M-Right>", w .. "l", { desc = "Go to the right window" })
 
 -- To navigate between buffers
-map({ "n", "i", "t" }, "<S-Tab>", function()
+map("n", "<S-Tab>", function()
   vim.cmd("bprevious")
 end, { desc = "Go to the previous buffer" })
-map({ "n", "i", "t" }, "<Tab>", function()
+map("n", "<Tab>", function()
   vim.cmd("bnext")
 end, { desc = "Go to the next buffer" })
 
