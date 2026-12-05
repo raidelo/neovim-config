@@ -8,14 +8,16 @@ local switch_to_n = "<C-\\><C-n>" -- switch to normal mode
 
 -- Navigate between windows with `ALT+{h, j, k, l}` and `ALT+{Left, Down, Up, Right}`
 local w = switch_to_n .. "<C-w>"
-map({ "n", "i", "t" }, "<M-h>", w .. "h", { desc = "Go to the left window" })
-map({ "n", "i", "t" }, "<M-j>", w .. "j", { desc = "Go to the lower window" })
-map({ "n", "i", "t" }, "<M-k>", w .. "k", { desc = "Go to the upper window" })
-map({ "n", "i", "t" }, "<M-l>", w .. "l", { desc = "Go to the right window" })
-map({ "n", "i", "t" }, "<M-Left>", w .. "h", { desc = "Go to the left window" })
-map({ "n", "i", "t" }, "<M-Down>", w .. "j", { desc = "Go to the lower window" })
-map({ "n", "i", "t" }, "<M-Up>", w .. "k", { desc = "Go to the upper window" })
-map({ "n", "i", "t" }, "<M-Right>", w .. "l", { desc = "Go to the right window" })
+for _, value in pairs({
+  { lhs = { "<M-h>", "<M-Left>" }, rhs = w .. "h", helpmsg = "Go to the left window" },
+  { lhs = { "<M-j>", "<M-Down>" }, rhs = w .. "j", helpmsg = "Go to the lower window" },
+  { lhs = { "<M-k>", "<M-Up>" }, rhs = w .. "k", helpmsg = "Go to the upper window" },
+  { lhs = { "<M-l>", "<M-Right>" }, rhs = w .. "l", helpmsg = "Go to the right window" },
+}) do
+  for _, lhs in pairs(value.lhs) do
+    map({ "n", "i", "t" }, lhs, value.rhs, { desc = value.helpmsg })
+  end
+end
 
 -- Exit from terminal mode
 map("t", "<Esc>", switch_to_n)
