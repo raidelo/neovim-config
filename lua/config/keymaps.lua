@@ -9,12 +9,12 @@ local switch_to_n = "<C-\\><C-n>" -- switch to normal mode
 -- Navigate between windows with `ALT+{h, j, k, l}` and `ALT+{Left, Down, Up, Right}`
 local w = switch_to_n .. "<C-w>"
 map({ "n", "i", "t" }, "<M-h>", w .. "h", { desc = "Go to the left window" })
-map({ "n", "i", "t" }, "<M-j>", w .. "j", { desc = "Go to the down window" })
-map({ "n", "i", "t" }, "<M-k>", w .. "k", { desc = "Go to the up window" })
+map({ "n", "i", "t" }, "<M-j>", w .. "j", { desc = "Go to the lower window" })
+map({ "n", "i", "t" }, "<M-k>", w .. "k", { desc = "Go to the upper window" })
 map({ "n", "i", "t" }, "<M-l>", w .. "l", { desc = "Go to the right window" })
 map({ "n", "i", "t" }, "<M-Left>", w .. "h", { desc = "Go to the left window" })
-map({ "n", "i", "t" }, "<M-Down>", w .. "j", { desc = "Go to the down window" })
-map({ "n", "i", "t" }, "<M-Up>", w .. "k", { desc = "Go to the up window" })
+map({ "n", "i", "t" }, "<M-Down>", w .. "j", { desc = "Go to the lower window" })
+map({ "n", "i", "t" }, "<M-Up>", w .. "k", { desc = "Go to the upper window" })
 map({ "n", "i", "t" }, "<M-Right>", w .. "l", { desc = "Go to the right window" })
 
 -- Exit from terminal mode
