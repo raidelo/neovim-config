@@ -17,11 +17,11 @@ map({ "n", "i", "t" }, "<M-Down>", w .. "j", { desc = "Go to the down window" })
 map({ "n", "i", "t" }, "<M-Up>", w .. "k", { desc = "Go to the up window" })
 map({ "n", "i", "t" }, "<M-Right>", w .. "l", { desc = "Go to the right window" })
 
--- To navigate between buffers with `SHIFT+{Left, Right}`
-map({ "n", "i", "t" }, "<S-Left>", function()
+-- To navigate between buffers
+map({ "n", "i", "t" }, "<S-Tab>", function()
   vim.cmd("bprevious")
 end, { desc = "Go to the previous buffer" })
-map({ "n", "i", "t" }, "<S-Right>", function()
+map({ "n", "i", "t" }, "<Tab>", function()
   vim.cmd("bnext")
 end, { desc = "Go to the next buffer" })
 
